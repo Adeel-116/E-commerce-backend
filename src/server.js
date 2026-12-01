@@ -12,7 +12,7 @@ const app = express();
 app.set("trust proxy", 1);
 
 app.use(cors({
-  origin: ["http://localhost:3000", "http://localhost:3001", "https://www.zaryastyle.com", "https://zaryastyle.com", "https://zarya-style.netlify.app", "https://zarya-style-react.vercel.app", "https://zarya-react-1mfg99r5p-adeel-116s-projects.vercel.app"],
+  origin: ["http://localhost:3000", "http://localhost:3001", "https://www.zaryastyle.com", "https://zaryastyle.com", "https://zarya-style.netlify.app", "https://zarya-style-react.vercel.app", "https://zarya-react-1mfg99r5p-adeel-116s-projects.vercel.app", "https://zarya-dashboard.vercel.app"],
   credentials: true,
   allowedHeaders: ["Content-Type", "Authorization", "x-guest-id"],
   exposedHeaders: ["x-guest-id"],
