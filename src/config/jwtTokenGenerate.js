@@ -4,13 +4,13 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 const getAccessSecret = () => {
-  const secret = process.env.ACCESS_SECRET;
+  const secret = process.env.ACCESS_SECRET || process.env.JWT_ACCESS_SECRET;
   if (!secret) throw new Error("JWT secrets are missing in environment variables");
   return secret;
 };
 
 const getRefreshSecret = () => {
-  const secret = process.env.REFRESH_SECRET;
+  const secret = process.env.REFRESH_SECRET || process.env.JWT_REFRESH_SECRET;
   if (!secret) throw new Error("JWT secrets are missing in environment variables");
   return secret;
 };

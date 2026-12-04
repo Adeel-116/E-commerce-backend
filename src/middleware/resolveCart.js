@@ -10,7 +10,7 @@ const resolveCart = (
     const token = req.headers.authorization?.split(" ")[1];
     if (token) {
         try {
-            const decoded = jwt.verify(token, process.env.ACCESS_SECRET);
+            const decoded = jwt.verify(token, process.env.ACCESS_SECRET || process.env.JWT_ACCESS_SECRET);
             req.cartOwner = { ownerId: decoded.id, ownerType: "user" };
             return next();
         } catch {
@@ -22,7 +22,7 @@ const resolveCart = (
     const refreshToken = req.cookies?.refreshToken;
     if (refreshToken) {
         try {
-            const decoded = jwt.verify(refreshToken, process.env.REFRESH_SECRET);
+            const decoded = jwt.verify(refreshToken, process.env.REFRESH_SECRET || process.env.JWT_REFRESH_SECRET);
             req.cartOwner = { ownerId: decoded.id, ownerType: "user" };
             return next();
         } catch {

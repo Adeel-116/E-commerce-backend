@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const { User } = require("../models/UserModel");
 
-const ACCESS_SECRET = process.env.ACCESS_SECRET;
+const ACCESS_SECRET = process.env.ACCESS_SECRET || process.env.JWT_ACCESS_SECRET;
 
 const protect = (req, res, next) => {
   try {

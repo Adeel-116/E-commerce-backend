@@ -97,7 +97,7 @@ const resetPassword = async (resetToken, newPassword) => {
 };
 
 const refreshAccessToken = (token) => {
-  const REFRESH_SECRET = process.env.REFRESH_SECRET;
+  const REFRESH_SECRET = process.env.REFRESH_SECRET || process.env.JWT_REFRESH_SECRET;
   if (!REFRESH_SECRET) throw new AppError("Server configuration error", 500);
   try {
     const decoded = jwt.verify(token, REFRESH_SECRET);
