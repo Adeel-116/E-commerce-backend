@@ -57,7 +57,7 @@ const loginAdmin = async (req, res) => {
   const { user, accessToken, refreshToken } = await AuthService.login(email, password);
   if (user.role !== "admin") throw new AppError("Access denied. Admins only.", 403);
   setAdminRefreshTokenCookie(res, refreshToken);
-  return res.status(200).json({ success: true, message: "Admin logged in successfully", user, accessToken });
+  return res.status(200).json({ success: true, message: "Admin logged in successfully", user, accessToken, refreshToken });
 };
 
 // Admin Logout
@@ -92,7 +92,7 @@ const resetPassword = async (req, res) => {
 
 // Get Access Token Based on Admin Refresh Token
 const getAdminAccessToken = (req, res) => {
-  const refreshToken = req.cookies?.adminRefreshToken;
+  const refreshToken = req.cookies?.adminRefreshToken || req.get("x-admin-refresh-token");
   if (!refreshToken) throw new AppError("No refresh token found", 401);
   const { accessToken } = AuthService.refreshAccessToken(refreshToken);
   return res.status(200).json({ success: true, accessToken });
